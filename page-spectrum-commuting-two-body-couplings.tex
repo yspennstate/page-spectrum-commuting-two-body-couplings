@@ -1,0 +1,1066 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,longtable,tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Page spectrum from commuting two-body couplings},pdfauthor={Yitzchak Shmalo}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\usepackage{placeins}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\plot}[3][0.74]{\begin{figure}[htbp]\centering
+  \IfFileExists{figures/#2.png}{\includegraphics[width=#1\linewidth]{figures/#2.png}}
+  {\fbox{\parbox{0.7\linewidth}{\centering figure \detokenize{#2} not built}}}
+  \caption{#3}\label{fig:#2}\end{figure}}
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title{The Page spectrum from commuting two-body couplings}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}
+\date{29 December 2026}
+\subjclass[2020]{81P40, 60B20, 46L54}
+\keywords{entanglement spectrum, Marchenko--Pastur law, Page curve, commuting Hamiltonians,
+random couplings, plane trees}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+Start $n$ qubits in $|{+}\rangle^{\otimes n}$, let them evolve under a sum of commuting terms
+$Z_iZ_j$ with independent Gaussian couplings, and split them into two halves. We show that the
+entanglement spectrum of a half converges to the Marchenko--Pastur law, the spectrum of a
+random state, once the time is a little larger than $\sqrt{\log n}$. The entropy is then given
+by Page's formula, although the state depends on only about $n^2/4$ random numbers. In the time
+window where the change happens the spectrum also converges, to a different law. Its moments are
+sums over plane trees, in which each tree carries a weight determined by the distances between
+its vertices, and they are the moments of a random matrix with independent entries whose
+variances are given by Mehler's kernel at correlation $1/\sqrt2$. One of the two Gaussian
+variables behind this matrix is the magnetization of a side in the $X$ basis, read in the circuit
+that keeps only the gates between the two halves and has the same entanglement spectrum.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Cut a system of qubits in two and look at the eigenvalues of the state of one side. For a
+state chosen uniformly at random these eigenvalues follow the Marchenko--Pastur law
+\cite{MP}, and the average entropy is given by the formula of Page \cite{Page}, which is the
+starting point of the Page curve of black hole evaporation. A uniformly random state of $n$
+qubits needs about $2^n$ random numbers. It is natural to ask how much less randomness, and
+how much less dynamics, gives the same spectrum.
+
+\subsection*{Earlier work}
+Nakata, Turner and Murao \cite{NTM} showed that circuits made only of two-qubit diagonal gates
+with random phases produce states with the same average entanglement as states whose $2^n$
+amplitudes have independent uniform phases. This is a statement about an average, which is
+determined by the second moment of the state. For a square matrix whose entries are independent
+uniform phases, Lakshminarayan, Pucha{\l}a and {\.Z}yczkowski \cite{LPZ} showed that the average
+moments of its squared singular values, suitably rescaled, tend to those of the Marchenko--Pastur
+law. In the models below the phases of the entries are built from far fewer random numbers and are
+not independent. Lashkari, Stanford, Hastings, Osborne and Hayden
+\cite{LSHOH} showed that a commuting Ising model hides information written in the $X$ basis
+quickly. For graph states, where all couplings are equal and the time is special, the spectrum
+of a side is flat, because the state is a stabilizer state.
+
+\subsection*{Results}
+Write $m$ for the number of qubits on one side, $L=n-m$, and $c=2^{m-L}$, and keep $L-m$ fixed.
+Let $\sigma$ be the state of the $m$ qubits, up to a unitary on them, and
+$\lambda=2gt/\sqrt n$, where $g$ is the coupling strength.
+\begin{itemize}
+\item If $\lambda^2L\ge A\log n$ for some fixed $A>1$, then the eigenvalues of $2^m\sigma$
+follow in the limit the Marchenko--Pastur law of parameter $c$ (\cref{thm:mp}). So the trace
+norm of the difference from the maximally mixed state tends to a positive number,
+$3\sqrt3/(2\pi)$ when $c=1$, and the entropy has Page's value (\cref{cor:page}).
+\item If $\lambda^2L=\log n+s$, then for every $k$
+\[
+2^{m(k-1)}\Tr\sigma^k\longrightarrow
+\sum_{T}c^{\,r(T)-1}\exp\Bigl(\tfrac{e^{-s}}2\bigl(W_0(T)+W_1(T)\bigr)\Bigr),
+\]
+where $T$ runs over the rooted plane trees with $k$ edges, $r(T)$ is the number of vertices at
+even depth, and $W_0$, $W_1$ are sums over pairs of vertices of each parity
+(\cref{thm:window}).
+\item These limits are the tree sums of a matrix with independent entries and an explicit
+variance profile (\cref{thm:operator}). In the same window the eigenvalues of $2^m\sigma$
+converge to a law $\mu_{c,s}$ with these moments, and one coordinate of the profile is the
+magnetization in the $X$ basis of a side of $\sigma$, that is in the circuit with the gates between
+the two sides only (\cref{thm:law}, \cref{prop:magn}). So the entropy of a
+side has a limit at every time in the window (\cref{cor:window}), the tail of $\mu_{c,s}$ is
+log-normal (\cref{thm:tail}), and its atom at zero is the one forced by the dimensions
+(\cref{thm:atom}).
+\end{itemize}
+
+\subsection*{The idea}
+The $k$-th moment of $\sigma$ is an average over all choices of $k$ bit strings on each side of
+a Gaussian weight. The weight is one exactly when a certain system of integer equations holds,
+and is very small otherwise. So at late times the moment counts solutions. The largest families
+of solutions come from plane trees, and counting plane trees is exactly how one computes the
+moments of the Marchenko--Pastur law in random matrix theory \cite{NS}. Earlier in time, a few
+of the $m$ qubits may still break the equations. Each one that does so in the cheapest way
+costs a factor $1/n$, there are about $n$ places for it, and so their number has a finite
+limit. Summing them gives the exponential weights.
+
+The notation is collected in \cref{app:notation}.
+
+\section{Setting}\label{sec:setting}
+\phantomsection\label{nt:sizes}Let $m,L\ge1$ with $n=m+L$, let $G_{ij}$, $1\le i\le m$, $1\le j\le L$, be independent standard
+Gaussians, \phantomsection\label{nt:theta}and put $\theta=gt/\sqrt n$, $\lambda=2\theta$. \phantomsection\label{nt:A}Let $A$ be the $2^m\times2^L$ matrix
+with entries
+\[
+A_{xz}=\exp\Bigl(-i\theta\sum_{i,j}G_{ij}x_iz_j\Bigr),\qquad x\in\{-1,1\}^m,\ z\in\{-1,1\}^L,
+\]
+\phantomsection\label{nt:sigma}and let $\sigma=2^{-n}AA^*$, a density matrix on $m$ qubits. Start all $n$ qubits in
+$|{+}\rangle$, evolve for time $t$ under $\tfrac g{\sqrt n}\sum_{a<b}G_{ab}Z_aZ_b$, and trace
+out $L$ of them. The result is $U\sigma U^*$ for a unitary $U$ made of the terms with both
+indices among the $m$ kept qubits, because the terms with both indices among the others cancel
+in the partial trace. So $\sigma$ has the entanglement spectrum of the quench. States made in this
+way from commuting Ising terms are weighted graph states \cite{DurEtAl,HartmannEtAl}. We also consider
+the \emph{uniform phase model}, in which the numbers $\theta G_{ij}$ are replaced by
+independent uniform angles; it is the limit of the law of $\sigma$ as $t\to\infty$ with $n$
+fixed. It has only $mL$ random angles, unlike the states with $2^n$ independent phases.
+
+\leavevmode\phantomsection\label{nt:c}Throughout, $m,L\to\infty$ with $L-m=\kappa_0$ fixed, and $c=2^{-\kappa_0}$. \phantomsection\label{nt:mp}Let $\mu_c$ be the
+Marchenko--Pastur law of parameter $c$, normalised to have mean one. \phantomsection\label{nt:moments}Its moments are
+\[
+\int x^k\,d\mu_c(x)=\sum_{r=1}^kN(k,r)\,c^{r-1},\qquad N(k,r)=\frac1k\binom kr\binom k{r-1},
+\]
+see \cite{NS}; it has an atom at zero of mass $1-1/c$ if $c>1$.
+
+\section{Results}\label{sec:results}
+\begin{theorem}\label{thm:mp}
+Fix $A>1$ and let $t$ depend on $n$ so that $\lambda^2L\ge A\log n$, or take the uniform phase
+model. Then the empirical measure of the $2^m$ eigenvalues of $2^m\sigma$ converges to $\mu_c$
+weakly, in probability.
+\end{theorem}
+
+\begin{corollary}\label{cor:page}
+In the setting of \cref{thm:mp}, in probability,
+\[
+\bigl\|\sigma-2^{-m}I\bigr\|_1\to\int|x-1|\,d\mu_c(x),\qquad
+m\log2-S(\sigma)\to\int x\log x\,d\mu_c(x),
+\]
+where $S(\sigma)=-\Tr\sigma\log\sigma$. For $c\le1$ the second limit equals $c/2$, which is
+Page's formula \cite{Page}. For $c=1$ the first limit equals $3\sqrt3/(2\pi)\approx0.827$.
+\end{corollary}
+
+So from the same time scale on, half of the system is as far from maximally mixed as half of a
+random state is.
+
+\phantomsection\label{nt:tree}To state the second theorem, let $T$ be a rooted plane tree with $k$ edges. Colour its
+vertices by the parity of their depth: $V_0(T)$ are the vertices at even depth, $V_1(T)$ those
+at odd depth, and $r(T)=|V_0(T)|$. For two vertices $v,w$ of the same colour the path between
+them has an even number $d(v,w)$ of edges. Define \phantomsection\label{nt:Wa}
+\[
+W_a(T)=\sum_{\{v,w\}\subset V_a(T)}2^{\,1-d(v,w)/2},\qquad a=0,1 .
+\]
+
+\begin{theorem}\label{thm:window}
+\phantomsection\label{nt:window}Let $\lambda^2L=\log n+s$ with $s$ fixed. Then for every $k\ge1$, in probability, \phantomsection\label{nt:Mk}
+\[
+2^{m(k-1)}\Tr\sigma^k\longrightarrow M_k(c,s)=\sum_Tc^{\,r(T)-1}
+\exp\Bigl(\kappa\bigl(W_0(T)+W_1(T)\bigr)\Bigr),\qquad\kappa=\frac{e^{-s}}2 ,
+\]
+the sum over all rooted plane trees with $k$ edges.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,v0/.style={circle,draw,fill=black,inner sep=2pt},
+v1/.style={circle,draw,fill=white,inner sep=2pt}]
+\node[v0] (a) at (0,0) {}; \node[v1] (b) at (-0.9,-1) {}; \node[v1] (c) at (-0.3,-1) {};
+\node[v1] (d) at (0.3,-1) {}; \node[v1] (e) at (0.9,-1) {};
+\draw (a)--(b) (a)--(c) (a)--(d) (a)--(e);
+\node at (0,-1.8) {\small $W_0+W_1=6$};
+\node[v0] (f) at (3.5,0) {}; \node[v1] (g) at (3,-1) {}; \node[v1] (h) at (4,-1) {};
+\node[v0] (i) at (4,-2) {}; \node[v1] (j) at (4,-3) {};
+\draw (f)--(g) (f)--(h)--(i)--(j);
+\node at (3.5,-3.8) {\small $W_0+W_1=\tfrac72$};
+\node[v0] (k) at (7,0) {}; \node[v1] (l) at (6.4,-1) {}; \node[v1] (o) at (7,-1) {};
+\node[v1] (p) at (7.6,-1) {}; \node[v0] (q) at (7.6,-2) {};
+\draw (k)--(l) (k)--(o) (k)--(p)--(q);
+\node at (7,-3.8) {\small $W_0+W_1=4$};
+\end{tikzpicture}
+\caption{Three of the fourteen trees with four edges, with their weights. Black vertices are at
+even depth.}\label{fig:trees}
+\end{figure}
+
+\begin{example}\label{ex:moments}
+\Cref{fig:trees} shows the three kinds of weight that occur for $k=4$. One finds $M_1=1$,
+\[
+M_2=(1+c)e^{\kappa},\qquad M_3=(1+c^2)e^{3\kappa}+3c\,e^{2\kappa},
+\]
+\[
+M_4=(1+c^3)e^{6\kappa}+(c+c^2)\bigl(4e^{4\kappa}+2e^{7\kappa/2}\bigr).
+\]
+As $\kappa\to0$ these are the Marchenko--Pastur moments $1,1+c,1+3c+c^2,1+6c+6c^2+c^3$. As
+$c\to0$ only the tree with one vertex at even depth remains and $M_k\to e^{\kappa k(k-1)/2}$,
+the moments of the log-normal law of the product state that describes a side smaller than half
+in the same time window.
+\end{example}
+
+\begin{remark}\label{rem:profile}
+There is a natural guess for the limit: a Wishart matrix whose entry in row $i$ and column $j$
+has variance $d_id'_j$, with independent log-normal $d_i$, $d'_j$ of mean one and
+$\E d^{\,j}=e^{\kappa j(j-1)/2}$. Its moments are the same sum over trees, with the weight
+$\prod_ve^{\kappa\binom{\deg v}2}$, that is, with only the pairs at distance two. So it agrees
+with $M_k$ for $k\le3$. It does not for $k=4$: the path with five vertices, in the middle of
+\cref{fig:trees}, has weight $e^{7\kappa/2}$ in $M_4$ and $e^{3\kappa}$ in the guess. The
+difference comes from the two ends of the path, at distance four.
+\end{remark}
+
+There is nevertheless a variance profile that gives all the $M_k$. It lives on the plane
+instead of the line. \phantomsection\label{nt:rho}Put $\rho=1/\sqrt2$, let
+\[
+\mathsf m(x,x')=\frac1{\sqrt{1-\rho^2}}
+\exp\Bigl(-\frac{\rho^2x^2-2\rho xx'+\rho^2x'^2}{2(1-\rho^2)}\Bigr)
+\]
+be Mehler's kernel, let $\gamma$ be the standard Gaussian law and $\gamma_\kappa$ the Gaussian
+law with mean $\sqrt{2\kappa}$ and variance one. \phantomsection\label{nt:S}For $y=(x,z)$ and $y'=(x',z')$ put
+$S(y,y')=\mathsf m(x,x')\,\mathsf m(z,z')$, and let $\nu_0=\gamma_\kappa\otimes\gamma$ and
+$\nu_1=\gamma\otimes\gamma_\kappa$.
+
+\begin{theorem}\label{thm:operator}
+For all $k$, $c>0$ and $s$,
+\[
+M_k(c,s)=\sum_Tc^{\,r(T)-1}\int\prod_{vw\in T}S(y_v,y_w)
+\prod_{v\in V_0(T)}\nu_0(dy_v)\prod_{w\in V_1(T)}\nu_1(dy_w).
+\]
+\end{theorem}
+\begin{proof}
+Put on the vertices of $T$ two independent families $(x_v)$ and $(z_v)$ as follows: the root
+value is standard Gaussian, and each child takes the value $\rho$ times that of its parent plus
+$\sqrt{1-\rho^2}$ times a new standard Gaussian. The density of a child given its parent is
+$\mathsf m(\cdot,\cdot)$ times the standard density, so the family $(x_v)$ has density
+$\prod_{vw}\mathsf m(x_v,x_w)$ with respect to independent standard Gaussians, and so has
+$(z_v)$. With $f(u)=e^{\sqrt{2\kappa}u-\kappa}$, the density of $\gamma_\kappa$ with respect to
+$\gamma$, the integral in the statement is therefore
+\[
+\E\prod_{v\in V_0}f(x_v)\;\E\prod_{w\in V_1}f(z_w).
+\]
+The correlation of $x_v$ and $x_{v'}$ is $\rho^{d(v,v')}$. Hence
+\[
+\E\prod_{v\in V_0}f(x_v)=\exp\Bigl(2\kappa\sum_{\{v,v'\}\subset V_0}\rho^{d(v,v')}\Bigr)
+=e^{\kappa W_0(T)},
+\]
+and in the same way the second factor is $e^{\kappa W_1(T)}$.
+\end{proof}
+
+The right hand side of \cref{thm:operator} is the sum that gives the moments of a matrix with
+independent entries whose variances follow the profile $S$, with rows drawn from $\nu_0$,
+columns from $\nu_1$ and aspect ratio $c$; in free probability this is an operator-valued
+circular element \cite{Shlyakhtenko}. Consequently the formal series $\sum_kM_kt^k$ equals
+$\int G_0\,d\nu_0$, where
+\[
+G_0(y)=\frac1{1-t\int S(y,y')\,G_1(y')\,\nu_1(dy')},\qquad
+G_1(y')=\frac1{1-tc\int S(y,y')\,G_0(y)\,\nu_0(dy)} .
+\]
+Because $S$ is a product of two kernels, these equations are cheap to iterate on a grid of
+Gaussian quadrature points. The profile is square integrable and not bounded.
+
+The moments $M_k$ grow too fast to determine a law by themselves. The spectrum converges all the
+same, and the reason is visible on the qubits. \phantomsection\label{nt:W}Write $W=2^{-n/2}A$, so that $\sigma=WW^*$, and
+let
+\[
+M=\frac1{\sqrt m}\sum_{i=1}^mX_i,\qquad M'=\frac1{\sqrt L}\sum_{j=1}^LX_j
+\]
+be the normalised magnetizations in the $X$ basis of the kept side and of the other side, so that
+$W$ maps the space on which $M'$ acts to the space on which $M$ acts. \phantomsection\label{nt:walk}For a tree $T$ and a corner
+$l\in\{1,\dots,k\}$ let $v_l\in V_0(T)$ and $w_l\in V_1(T)$ be the vertices visited by the walk at
+its $l$-th step, as in \cref{lem:trees}.
+
+\begin{proposition}\label{prop:magn}
+Let $\lambda^2L=\log n+s$, and let $f_1,\dots,f_k,h_1,\dots,h_k$ be Fourier transforms of finite
+measures on $\mathbb R$. Let $(x_v)$ and $(z_v)$, $v$ running over the vertices of $T$, be two
+independent families of centred Gaussians of variance one with correlation $\rho^{d(v,v')}$,
+$\rho=1/\sqrt2$. Then, in probability,
+\begin{multline*}
+2^{m(k-1)}\Tr\prod_{l=1}^k\bigl(f_l(M)\,W\,h_l(M')\,W^*\bigr)\longrightarrow
+\sum_Tc^{\,r(T)-1}\,
+\E\Bigl[\prod_{w\in V_1}e^{\sqrt{2\kappa}z_w-\kappa}\prod_{l=1}^kf_l(z_{v_l})\Bigr]\\
+\times\E\Bigl[\prod_{v\in V_0}e^{\sqrt{2\kappa}x_v-\kappa}\prod_{l=1}^kh_l(x_{w_l})\Bigr],
+\end{multline*}
+the product over $l$ taken in increasing order.
+\end{proposition}
+
+So in the profile of \cref{thm:operator} the coordinate $z$ of a row is the magnetization of the
+kept side, and the coordinate $x$ of a column is the magnetization of the other side. The other
+coordinate of a row only records how that row is correlated with the magnetizations of the
+columns.
+
+\begin{theorem}\label{thm:law}
+Let $\lambda^2L=\log n+s$ with $s$ fixed. Then the empirical measure of the eigenvalues of
+$2^m\sigma$ \phantomsection\label{nt:law}converges weakly, in probability, to a probability measure $\mu_{c,s}$ on
+$[0,\infty)$ whose $k$-th moment is $M_k(c,s)$ for every $k$.
+\end{theorem}
+
+\begin{corollary}\label{cor:window}
+In the setting of \cref{thm:law}, in probability,
+\[
+m\log2-S(\sigma)\to\int x\log x\,d\mu_{c,s}(x),\qquad
+\bigl\|\sigma-2^{-m}I\bigr\|_1\to\int|x-1|\,d\mu_{c,s}(x).
+\]
+\end{corollary}
+\noindent So the entropy of a side has a limit profile across the whole transition, and Page's
+value of \cref{cor:page} is its end. The proof is that of \cref{cor:page}: the second moments are
+bounded by \cref{thm:window}, so both integrands are uniformly integrable, and \cref{thm:law}
+applies.
+
+The large eigenvalues come from the strongly magnetized states, and this fixes the tail of
+$\mu_{c,s}$.
+
+\begin{theorem}\label{thm:tail}
+As $x\to\infty$,
+\[
+\log\mu_{c,s}\bigl((x,\infty)\bigr)=-\frac{(\log x)^2}{2\kappa}+O(\log x),\qquad
+\frac1{2\kappa}=e^{s} .
+\]
+\end{theorem}
+\noindent So the tail is that of a log-normal law at every $c>0$, and it gets heavier the earlier
+the time in the window.
+
+At the other end of the spectrum nothing collects near zero.
+
+\begin{theorem}\label{thm:atom}
+$\mu_{c,s}(\{0\})=\max(0,1-1/c)$ for every $c>0$ and $s$.
+\end{theorem}
+\noindent The right side is the atom that the dimensions force, since $\sigma$ has rank at most
+$2^L$. So for $c\le1$ the proportion of eigenvalues of $2^m\sigma$ below $\epsilon$ is small when
+$\epsilon$ is small, at every time in the window, however early. For variance profiles that are
+bounded above and below, an atom of this size is classical; see \cite{AEK}. The profile here is
+neither.
+
+\section{The moments as a sum over bit strings}\label{sec:sum}
+Fix $k$ and read indices modulo $k$. \phantomsection\label{nt:beta}For $u,w\in\{-1,1\}^k$ put
+\[
+\beta(u,w)=\sum_{l=1}^k(u_l-u_{l+1})\,w_l .
+\]
+\phantomsection\label{nt:XZ}Let $X$ be an $m\times k$ and $Z$ an $L\times k$ matrix of signs, with rows $X_i$ and $Z_j$.
+
+\begin{lemma}\label{lem:sum}
+In the Gaussian model
+\[
+\E\Tr\sigma^k=2^{-nk}\sum_{X,Z}\exp\Bigl(-\frac{\theta^2}2\sum_{i,j}\beta(X_i,Z_j)^2\Bigr).
+\]
+In the uniform phase model the exponential is replaced by the indicator that all
+$\beta(X_i,Z_j)$ vanish. The same holds for $\E\,[\Tr\sigma^k\Tr\sigma^{k'}]$, with
+$\beta$ replaced by $\beta(u,w)=\beta_k(u',w')+\beta_{k'}(u'',w'')$ for
+$u=(u',u'')$, $w=(w',w'')$, and with $2^{-n(k+k')}$.
+\end{lemma}
+\begin{proof}
+Write $\Tr\sigma^k=2^{-nk}\sum\prod_{l}A_{x^lz^l}\overline{A_{x^{l+1}z^l}}$, the sum over
+$x^1,\dots,x^k$ and $z^1,\dots,z^k$, and let $x^l$ be the $l$-th column of $X$ and $z^l$ that of
+$Z$. The product equals $\exp\bigl(-i\theta\sum_{i,j}G_{ij}\beta(X_i,Z_j)\bigr)$. Average over
+$G$.
+\end{proof}
+
+So the rows of $X$ and of $Z$ are what matters, and there are only $2^k$ possible rows.
+
+\section{Three facts about sign vectors and trees}\label{sec:facts}
+Call sets $R,Q\subset\{-1,1\}^k$ \emph{orthogonal} if $\beta(u,w)=0$ for all $u\in R$ and
+$w\in Q$.
+
+\begin{lemma}\label{lem:cube}
+\phantomsection\label{nt:U}A $d$-dimensional subspace $U$ of $\mathbb R^k$ contains at most $2^d$ sign vectors. If it
+contains $2^d$ of them, then there are a partition of $\{1,\dots,k\}$ into $d$ blocks and signs
+$\tau_l$ such that $U$ is spanned by the vectors $\sum_{l\in B}\tau_le_l$, $B$ a block.
+\end{lemma}
+\begin{proof}
+Choose $d$ coordinates such that the projection of $U$ to them is bijective. A sign vector of
+$U$ is determined by these coordinates, which are signs, so there are at most $2^d$. If there
+are $2^d$, then each other coordinate is a linear function $\sum_{a\le d}\alpha_as_a$ of the
+chosen ones which is $\pm1$ for all signs $s$. Its square is identically one, so
+$\alpha_a\alpha_b=0$ for $a\ne b$ and $\sum_a\alpha_a^2=1$. Hence each coordinate equals plus
+or minus one of the chosen coordinates.
+\end{proof}
+
+\begin{lemma}\label{lem:trees}
+If $R$ and $Q$ are orthogonal then $|R|\,|Q|\le2^{k+1}$. Equality holds exactly when there is
+a rooted plane tree $T$ with $k$ edges such that $R$ is the set of sign vectors that are
+constant on the blocks of $\pi$ and $Q$ the set of those constant on the blocks of $\rho$,
+where, if the walk around $T$ from the root visits $v_1,w_1,v_2,w_2,\dots,v_k,w_k,v_1$, the
+block of $\pi$ belonging to $v\in V_0(T)$ is $\{l:v_l=v\}$ and the block of $\rho$ belonging to
+$w\in V_1(T)$ is $\{l:w_l=w\}$.
+\end{lemma}
+\begin{proof}
+Let $(\Delta u)_l=u_l-u_{l+1}$, so that $\beta(u,w)=\langle\Delta u,w\rangle$, and let $U,W$ be
+the spans of $R,Q$. The kernel of $\Delta$ consists of the constants. Since
+$W\subset(\Delta U)^\perp$,
+\[
+\dim W\le k-\dim\Delta U=k-\dim U+[1\in U]\le k-\dim U+1,
+\]
+where $1$ is the constant vector. With \cref{lem:cube} this gives $|R|\,|Q|\le2^{k+1}$.
+
+In the case of equality $\dim U+\dim W=k+1$, the vector $1$ lies in $U$, and $R$ consists of all
+$2^{\dim U}$ sign vectors of $U$. By \cref{lem:cube} $U$ is spanned by signed block vectors of
+a partition $\pi$, and $1\in U$ forces the signs to be constant on each block. The same holds
+for $W$ with a partition $\rho$, because $\beta(u,w)=\langle u,\Delta^{\!\top}w\rangle$ gives the
+inequality with the roles exchanged. So $|\pi|+|\rho|=k+1$. Consider the graph whose vertices
+are the blocks of $\pi$ and of $\rho$, and the closed walk of $2k$ steps
+$B(1),C(1),B(2),C(2),\dots,C(k),B(1)$, where $B(l)$ and $C(l)$ are the blocks of $\pi$ and
+$\rho$ that contain $l$. For blocks $B$ and $C$,
+\[
+\beta(1_B,1_C)=\#\{l\in C:l\in B\}-\#\{l\in C:l+1\in B\},
+\]
+the number of steps of the walk from $B$ to $C$ minus the number from $C$ to $B$. These vanish.
+The graph of edges used by the walk is connected with $k+1$ vertices, so it has at least $k$
+edges; each is used at least twice, once in each direction, so it has at most $k$. Hence it is a
+tree and the walk goes once in each direction through every edge, which is the walk around a
+plane tree. The converse follows from the same formula for $\beta(1_B,1_C)$.
+\end{proof}
+
+The trees with $r$ vertices at even depth are counted by the Narayana number $N(k,r)$
+\cite{NS}. \phantomsection\label{nt:E}For a tree $T$ with sets $R$, $Q$ put, for a sign vector $u$,
+\[
+\mathcal E(u)=\frac1{|Q|}\sum_{w\in Q}\beta(u,w)^2,\qquad
+\mathcal E'(w)=\frac1{|R|}\sum_{u\in R}\beta(u,w)^2 .
+\]
+
+\begin{lemma}\label{lem:flow}
+If $u\notin R$ then $\mathcal E(u)=8$ or $\mathcal E(u)\ge16$. The number of $u$ with
+$\mathcal E(u)=8$ equals $|R|\,W_1(T)$. In the same way $\mathcal E'(w)=8$ or $\ge16$ for
+$w\notin Q$, and the number with $\mathcal E'(w)=8$ is $|Q|\,W_0(T)$.
+\end{lemma}
+\begin{proof}
+A vector $w\in Q$ takes a value $w_C$ on each block $C$ of $\rho$, and
+$\beta(u,w)=\sum_Cw_CS_C$ with $S_C=\sum_{l\in C}(u_l-u_{l+1})$. The average over the signs
+$w_C$ is $\mathcal E(u)=\sum_CS_C^2$. Each $S_C$ is even and $\sum_CS_C=0$. If all $S_C$ vanish
+then $\Delta u\perp W$; the vectors with this property form a space of dimension
+$k-\dim W+1=\dim U$ which contains $U$, so $u\in U$ and $u\in R$. Hence for $u\notin R$ at
+least two $S_C$ are nonzero, so $\mathcal E(u)\ge8$, with equality exactly when $S_C$ is $2$ at
+one vertex, $-2$ at another and $0$ elsewhere; otherwise $\mathcal E(u)\ge16$.
+
+We count the $u$ with $S=2(1_{C_+}-1_{C_-})$. Each edge $BC$ of the tree is used by the walk once
+from $B$ to $C$, at some step $l$, and once from $C$ to $B$, arriving at some step $l'+1$. Put
+$\delta(BC)=u_l-u_{l'+1}$. Then $S_C=\sum_{B\sim C}\delta(BC)$. At a vertex $B$ whose visits are
+at the steps $l_1<\dots<l_d$, read cyclically with $l_{d+1}=l_1$, the walk leaves $B$ at $l_i$ along an edge and returns for the
+first time by the same edge at $l_{i+1}$, so the $\delta$ of that edge is
+$u_{l_i}-u_{l_{i+1}}$. Therefore $\sum_{C\sim B}\delta(BC)=0$. On a tree a function on the edges
+is determined by its sums at the vertices, so $\delta$ is $\pm2$, alternating, on the path from
+$C_+$ to $C_-$ and $0$ off it. Given $\delta$, at a vertex $B$ off the path $u$ is constant on
+the block of $B$, which leaves two choices. At a vertex $B$ on the path two of the differences
+$u_{l_i}-u_{l_{i+1}}$ are $+2$ and $-2$ and the others vanish, which determines $u$ on the block.
+So there are $2^{r-p}$ such $u$, where $r=|V_0(T)|$ and $p$ is the number of vertices of
+$V_0(T)$ on the path. Summing over ordered pairs $(C_+,C_-)$ and using $|R|=2^r$ and
+$p=d(C_+,C_-)/2$ gives $|R|\sum_{\{C,C'\}}2^{1-p}=|R|\,W_1(T)$. The second statement follows
+from the first after exchanging the roles of $u$ and $w$: with $u^+_l=u_{l+1}$ one has
+$\beta(u,w)=-\beta(w,u^+)$, and the walk started one step later has the two colours exchanged.
+\end{proof}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+\phantomsection\label{nt:cn}Write $c_n=\lambda^2L$. \phantomsection\label{nt:type}The \emph{type} of $X$ is the probability vector
+$\mu(u)=\#\{i:X_i=u\}/m$, and $\nu$ is the type of $Z$. A pair $(X,Z)$ is
+\emph{$\varepsilon$-close to the tree $T$} if $\mu$ is within $\varepsilon$ of the uniform
+measure on $R$ and $\nu$ within $\varepsilon$ of the uniform measure on $Q$. By \cref{lem:sum}
+we have to sum a weight over pairs $(X,Z)$. For small $\varepsilon$ no pair is close to two
+trees.
+
+\begin{lemma}\label{lem:far}
+Suppose $c_n\to\infty$. For every $\varepsilon>0$ there is $\delta>0$ such that for large $n$ the
+sum of the weights over all pairs that are not $\varepsilon$-close to any tree is at most
+$2^{(k+1)m-\delta m}$.
+\end{lemma}
+\begin{proof}
+The weight is $\exp(-c_n\,m\,F/8)$ with $F=\sum_{u,w}\mu(u)\nu(w)\beta(u,w)^2$, because
+$\theta^2=c_n/(4L)$. The number of pairs with types $\mu,\nu$ is at most
+$\exp(mH(\mu)+LH(\nu))$, $H$ the entropy, and there are only polynomially many types. If the
+claim fails for some $\varepsilon$ then, taking $\delta\to0$ along a sequence of $n\to\infty$,
+there are types, not close to any tree, with
+$H(\mu)+H(\nu)-c_nF/8\ge(k+1)\log2-o(1)$; we used $L/m\to1$. Then $F\to0$, and a limit point
+$(\mu,\nu)$ has $F=0$ and $H(\mu)+H(\nu)\ge(k+1)\log2$. Its supports $R$, $Q$ are orthogonal,
+$H(\mu)\le\log|R|$, $H(\nu)\le\log|Q|$, and $|R|\,|Q|\le2^{k+1}$ by \cref{lem:trees}. So all of
+these are equalities: $R,Q$ come from a tree and $\mu,\nu$ are uniform on them, which
+contradicts the choice of the types.
+\end{proof}
+
+Now fix a tree $T$ and consider the pairs close to it. Call a row of $X$ a \emph{defect} if it is
+not in $R$, and a row of $Z$ a defect if it is not in $Q$; let $h$ and $h'$ be the numbers of
+defects, at most a small multiple of $\varepsilon n$. The other rows form the \emph{bulk}. Two
+bulk rows contribute nothing to the exponent. By \cref{lem:flow} a defect row $u$ of $X$
+contributes $\frac{\theta^2}2\sum_{\text{bulk }j}\beta(u,Z_j)^2\ge c_n(1-\eta)$, where
+$\eta\to0$ with $\varepsilon$, and a defect row of $Z$ at least $c_n(1-\eta)m/L$. The number of
+pairs with $h,h'$ defects is at most
+\[
+\binom mh\binom L{h'}2^{k(h+h')}\,|R|^{m-h}|Q|^{L-h'} .
+\]
+
+\begin{proof}[Proof of \cref{thm:mp}]
+Here $c_n\ge A\log n$ with $A>1$, or $c_n=\infty$. Choose $\varepsilon$ with $A(1-\eta)>1$. Then
+$me^{-c_n(1-\eta)}\to0$ and $Le^{-c_n(1-\eta)m/L}\to0$, so the total weight of the pairs close to
+$T$ with $h+h'>0$ is $o(|R|^m|Q|^L)$. The pairs with $h=h'=0$ have weight one, and those close
+to $T$ are a proportion $1-o(1)$ of all $|R|^m|Q|^L$ of them. By \cref{lem:far} the rest is
+negligible. Hence, with $r=|V_0(T)|$ and $|R|^m|Q|^L=2^{rm+(k+1-r)L}$,
+\[
+2^{m(k-1)}\E\Tr\sigma^k=(1+o(1))\sum_T2^{m(k-1)-nk+rm+(k+1-r)L}=(1+o(1))\sum_Tc^{\,r-1}.
+\]
+This is the $k$-th moment of $\mu_c$. For the variance we apply the same argument to
+$\E[\Tr\sigma^k\Tr\sigma^{k'}]$. Now $\Delta$ is the sum of two such maps and has a kernel of
+dimension two, so orthogonal sets satisfy $|R|\,|Q|\le2^{k+k'+2}$. Equality needs both constant
+vectors, of the first $k$ and of the last $k'$ coordinates, in both spans, so that no block
+meets both sets of coordinates. The walk then splits into two closed walks, each of which is
+balanced, and by the count in the proof of \cref{lem:trees} each is the walk around a tree. So
+the leading terms are the pairs of trees and
+$\E[\Tr\sigma^k\Tr\sigma^{k'}]=(1+o(1))\,\E\Tr\sigma^k\,\E\Tr\sigma^{k'}$. Therefore
+$2^{m(k-1)}\Tr\sigma^k$ converges in probability. The law $\mu_c$ has bounded support, hence is
+determined by its moments, and the theorem follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:window}]
+Now $c_n=\log n+s$, and both $me^{-c_n}$ and $Le^{-c_n}$ tend to $\kappa$. Choose $\varepsilon$ with $\eta<1/8$. The relative weight of $h$ defects in
+$X$ is at most $(Kme^{-c_n(1-\eta)})^h/h!\le(K'n^{\eta})^h/h!$, with $K,K'$ depending on $k,s$,
+and similarly for $Z$. So the pairs with $h>n^{1/4}$ or $h'>n^{1/4}$ are negligible. Among the
+rest, the bulk rows of $Z$ whose type differs from the uniform measure on $Q$ by more than
+$n^{-1/3}$ are, by Hoeffding's inequality, a proportion at most $e^{-n^{1/3}/2}$ of all choices
+of bulk rows, which beats the factor $\exp(2K'n^{\eta})$ that the defects can give; the same for
+$X$. So both bulk types are within $n^{-1/3}$ of uniform. Then for a defect row $u$ of $X$,
+\[
+\frac{\theta^2}2\sum_{\text{bulk }j}\beta(u,Z_j)^2=\frac{c_n}{8L}\bigl(L\,\mathcal E(u)+O(n^{2/3})\bigr)
+=\frac{c_n\mathcal E(u)}8+O(n^{-1/3}\log n),
+\]
+and the errors add up to $o(1)$ over at most $n^{1/4}$ defects. The pairs of defect rows, one of
+$X$ and one of $Z$, are at most $n^{1/2}$ and each contributes $O(\log n/n)$. Hence the weight is
+$(1+o(1))$ times the product of $e^{-c_n\mathcal E(u)/8}$ over the defects of $X$ and of
+$e^{-c_n\mathcal E'(w)/8}$ over those of $Z$. Summing over the positions and values of the
+defects, the total weight of the pairs close to $T$ is $|R|^m|Q|^L(1+o(1))$ times
+\[
+\sum_{h\le n^{1/4}}\binom mh\Bigl(\frac1{|R|}\sum_{u\notin R}e^{-c_n\mathcal E(u)/8}\Bigr)^h
+\sum_{h'\le n^{1/4}}\binom L{h'}\Bigl(\frac1{|Q|}\sum_{w\notin Q}e^{-c_n\mathcal E'(w)/8}\Bigr)^{h'} .
+\]
+By \cref{lem:flow} the first sum over $u$ divided by $|R|$ is
+$W_1(T)e^{-c_n}+O(e^{-2c_n})$. So the first sum over $h$ tends to $e^{\kappa W_1(T)}$, and the
+second to $e^{\kappa W_0(T)}$. With \cref{lem:far} this gives
+$2^{m(k-1)}\E\Tr\sigma^k\to M_k(c,s)$. For $\E[\Tr\sigma^k\Tr\sigma^{k'}]$ the same computation
+runs over pairs of trees; \Cref{lem:far} holds for them with $2^{(k+k'+2)m-\delta m}$. For
+$u=(u',u'')$ the cross term in $\mathcal E(u)$ is the average of
+$\beta_k(u',w')\beta_{k'}(u'',w'')$, which vanishes, so
+$\mathcal E(u)=\mathcal E_T(u')+\mathcal E_{T'}(u'')$. Hence a defect with $\mathcal E=8$ is a
+defect for exactly one of the two trees, the weights multiply and the variance tends to
+zero.
+\end{proof}
+
+\subsection*{Convergence in the window}
+To prove \cref{prop:magn} we expand $e^{i\xi M}$ in bit flips. \phantomsection\label{nt:F}For a set $F\subset\{1,\dots,k\}$
+of corners let $a_l=-1$ if $l\in F$ and $a_l=1$ otherwise, \phantomsection\label{nt:bF}and for sign vectors $u,w$ put
+\[
+\beta_F(u,w)=\sum_{l=1}^k\bigl(u_l-a_{l+1}u_{l+1}\bigr)w_l,\qquad
+\mathcal E_F(u)=\frac1{|Q|}\sum_{w\in Q}\beta_F(u,w)^2 ,
+\]
+where $R,Q$ are the sets of a tree $T$. For $F=\emptyset$ this is $\mathcal E(u)$.
+
+\begin{lemma}\label{lem:flip}
+Let $\rho=1/\sqrt2$.
+\begin{enumerate}
+\item If $F=\{p\}$ then $\mathcal E_F(u)=4$ or $\mathcal E_F(u)\ge12$, and the number of $u$ with
+$\mathcal E_F(u)=4$ is $|R|\sum_{w\in V_1}\rho^{\,d(v_p,w)-1}$.
+\item If $F=\{p,q\}$ then the number of $u$ with $\mathcal E_F(u)=0$ is
+$|R|\,\rho^{\,d(v_p,v_q)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $y_l=a_lu_l$. As in the proof of \cref{lem:flow}, $\mathcal E_F(u)=\sum_CS_C^2$ with
+$S_C=\sum_{l\in C}(u_l-y_{l+1})$, and $S_C=\sum_{B\sim C}\delta(BC)$, where
+$\delta(BC)=u_l-y_{l'+1}$ for the two steps $l,l'$ at which the walk crosses the edge $BC$. At a
+vertex $B\in V_0$ visited at the steps $l_1<\dots<l_d$ the edges carry
+$u_{l_i}-y_{l_{i+1}}$, so
+\[
+\sum_{C\sim B}\delta(BC)=\sum_{l\in B}(u_l-y_l)=2\sum_{l\in B\cap F}u_l=:T_B .
+\]
+A function on the edges of a tree is determined by its sums at the vertices, which must have
+the same total on the two colours: $\sum_CS_C=\sum_BT_B$. The $S_C$ are even.
+
+(1) Here $\sum_CS_C=2u_p$, so some $S_C$ is not zero and $\sum_CS_C^2\ge4$, with equality when
+$S_C=2u_p$ for one $C$ and the others vanish; otherwise $\sum_CS_C^2\ge12$. For that $C$ the
+function $\delta$ is $\pm2u_p$, alternating, on the path from $v_p$ to $C$, and zero elsewhere.
+The path has odd length $d$ and contains $(d+1)/2$ vertices of $V_0$. Given $\delta$, at a vertex
+of $V_0$ off the path $u$ is constant on the block, two choices, and at a vertex of the path other
+than $v_p$ it is determined, as in \cref{lem:flow}. At $v_p$ the conditions are
+$u_{l_i}-y_{l_{i+1}}=\delta_i$, where exactly one $\delta_i$, say $\delta_t$, is $2u_p$. Let
+$p=l_j$. Following the cycle from $p$, the values of $u$ equal $u_p$ up
+to $l_t$ and $-u_p$ from $l_{t+1}$ to $l_{j-1}$, and the one remaining condition
+$u_{l_{j-1}}+u_p=\delta_{j-1}$ holds; if $t=j-1$ all values are $u_p$. So there is exactly
+one solution for each sign $u_p$, and $u_p$ fixes $\delta$. The number of $u$ is
+$2\cdot2^{\,r-(d+1)/2}=|R|\rho^{\,d-1}$.
+
+(2) Now all $S_C$ vanish, so $\sum_BT_B=0$. If $v_p=v_q$ this gives $T_B=0$ for all $B$, hence
+$\delta=0$, and $u_{l_{i+1}}=a_{l_{i+1}}u_{l_i}$ around each block. The product of the $a_l$ over
+a block is $1$, so there are two solutions at every vertex, $|R|$ in all. The chain from $p$ to
+$q$ meets one flip, so $u_q=-u_p$, as $T_{v_p}=0$ requires. If $v_p\ne v_q$ then
+$u_q=-u_p$, and $\delta$ is $\pm2$, alternating, on the path between them, of even length $d$,
+with $d/2+1$ vertices of $V_0$. As in (1) there is one solution at each of these vertices for a
+given sign of $u_p$, and two at every other vertex. The number is
+$2\cdot2^{\,r-d/2-1}=|R|\rho^{\,d}$.
+\end{proof}
+
+The same holds for flips on the other side, with the two colours exchanged: apply the lemma to
+the walk started one step later, as at the end of the proof of \cref{lem:flow}. The program
+\texttt{check\_flip.py} verifies the lemma for all trees with at most seven edges.
+
+\begin{proof}[Proof of \cref{prop:magn}]
+The rotation $e^{i\xi M}$ is a product of small bit flips. One flip costs a factor of order
+$n^{-1/2}$ and there are about $n/2$ places for it, so the flips have a finite effect, which
+\cref{lem:flip} computes; the rest of the proof is the proof of \cref{thm:window} again.
+
+By linearity it suffices to treat $f_l(t)=e^{i\xi_lt}$, $h_l(t)=e^{i\eta_lt}$ and to control the
+dependence on $\xi,\eta$. Call the trace multiplied by $2^{m(k-1)}$ now $\Phi(\xi,\eta)$. By
+H\"older's inequality for Schatten norms $|\Phi|\le2^{m(k-1)}\Tr\sigma^k$, whose average is
+bounded. So dominated convergence applies to the integrals against the measures, and it is
+enough to show $\E\Phi(\xi,\eta)\to\Phi_\infty(\xi,\eta)$, the right hand side, and
+$\E[\Phi(\xi,\eta)\Phi(\xi',\eta')]\to\Phi_\infty(\xi,\eta)\Phi_\infty(\xi',\eta')$.
+
+Now $e^{i\xi_lM}=\prod_i\bigl(\cos(\xi_l/\sqrt m)+i\sin(\xi_l/\sqrt m)X_i\bigr)$, so
+$\Phi$ is the sum in \cref{lem:sum} with an extra choice, for every qubit, of the set $F$ of
+corners at which it is flipped. A kept qubit with row $u$ and set $F$ carries the factor
+$\prod_{l\in F}i\tan(\xi_l/\sqrt m)$, all of them together the factor
+$\prod_l\cos^m(\xi_l/\sqrt m)\to e^{-\sum\xi_l^2/2}$, and similarly on the other side. After
+averaging over $G$ the exponent is $-\frac{\theta^2}2\sum_{i,j}\beta_{ij}^2$, where
+$\beta_{ij}=\sum_l\bigl(u_l-a_{l+1}b_lu_{l+1}\bigr)w_l$ for the row $u$ of qubit $i$ with flips
+$a$ and the row $w$ of qubit $j$ with flips $b$. For $b=1$ this is $\beta_F(u,w)$.
+
+\emph{Few flips.} Let $N$ be the total number of flips. There are at most
+$\binom{kn}N\le(ekn/N)^N$ ways to place them and each costs a factor $O(m^{-1/2})$. So all
+configurations with $N\ge N_0=4kn/\log n$ contribute at most
+$2^{mk}\sum_{N\ge N_0}(Cn/(N\sqrt m))^N\to0$.
+
+\emph{Far from trees.} If $N<N_0$, delete the flipped qubits and keep in the exponent only the
+pairs of the others. The choice of flipped positions and of their rows costs $e^{o(n)}$. So
+\cref{lem:far} for the remaining qubits, whose proof uses of the two sizes only that their
+ratio tends to one, shows that the configurations whose types are not close to a tree are
+negligible.
+
+\emph{Near a tree.} Now call a qubit a defect if it is flipped or its row is not in $R$, or $Q$.
+For a kept defect the pairs with the bulk give at least $c_n(1-\eta)\mathcal E_F(u)/8$. By
+\cref{lem:flow,lem:flip} its weight is at most $Kn^{\eta}/m$, whether $F$ is empty, a point, or
+larger. So, as in the proof of \cref{thm:window}, more than $n^{1/4}$ defects are negligible,
+the bulk types are close to uniform, pairs of defects do not interact in the limit, and the
+total weight is $|R|^m|Q|^L(1+o(1))$ times $\sum_h\binom mhD^h\cdot\sum_{h'}\binom L{h'}D'^{h'}$,
+where
+\[
+D=\frac1{|R|}\sum_{(u,F)\ \mathrm{defect}}\Bigl(\prod_{l\in F}i\tan\frac{\xi_l}{\sqrt m}\Bigr)
+e^{-c_n\mathcal E_F(u)/8}
+\]
+and $D'$ is the same for the other side. Here $mD$ has a limit, term by term in $|F|$. For
+$F=\emptyset$ it is $\kappa W_1(T)$. For $F=\{l\}$ only $\mathcal E_F=4$ survives, and
+$m\,(\xi_l/\sqrt m)\,e^{-c_n/2}\to\xi_le^{-s/2}/\sqrt2=\sqrt\kappa\,\xi_l$, so the limit is
+$i\sqrt\kappa\,\xi_l\sum_{w\in V_1}\rho^{d(v_l,w)-1}$. For $F=\{p,q\}$ only $\mathcal E_F=0$
+survives and the limit is $-\xi_p\xi_q\rho^{d(v_p,v_q)}$. Larger $F$ carry $m^{-|F|/2}$ and
+vanish. Together with the cosines the exponent tends to
+\[
+\kappa W_1(T)+i\sqrt\kappa\sum_{l}\xi_l\sum_{w\in V_1}\rho^{d(v_l,w)-1}
+-\frac12\sum_{p,q=1}^k\xi_p\xi_q\,\rho^{d(v_p,v_q)} .
+\]
+Since $\sqrt{2\kappa}\,\rho=\sqrt\kappa$, this is the logarithm of
+$\E\bigl[\prod_{w\in V_1}e^{\sqrt{2\kappa}z_w-\kappa}\,e^{i\sum_l\xi_lz_{v_l}}\bigr]$. The other
+side gives the second expectation. So $\E\Phi\to\Phi_\infty$.
+
+For the product of two traces the trees come in pairs $T,T'$, with $R$ and $Q$ the products of
+the two. If $F'$ and $F''$ are the flips of the two walks then
+$\mathcal E_F(u)=\mathcal E_{T,F'}(u')+\mathcal E_{T',F''}(u'')$, because the cross term
+averages to zero over $Q$. A set $F$ with a flip in each walk has $|F|\ge2$ and
+$\mathcal E_F\ge8$ when $|F|=2$, so it vanishes in the limit. The exponents add, and the limit
+is the product. This proves both limits.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:law}]
+Take $g:\mathbb R\to[0,1]$ smooth, equal to $1$ on $[-R,R]$ and to $0$ outside $[-2R,2R]$, and
+\phantomsection\label{nt:Wg}put $W_g=g(M)\,W\,g(M')$. The rank of $W-W_g$ is at most the number of $X$ basis vectors of the
+two sides with $|M|>R$ or $|M'|>R$, which by Hoeffding's inequality is at most
+$2e^{-R^2/2}(2^m+2^L)$. By the rank inequality \cite[Theorem A.44]{BaiS} the distribution
+functions of the eigenvalues of $2^mWW^*$ and of $2^mW_gW_g^*$ differ everywhere by at most
+\[
+\varepsilon_R=2e^{-R^2/2}(1+1/c).
+\]
+By \cref{prop:magn} with $f_l=h_l=g^2$, which is the Fourier transform of an integrable
+function, $2^{m(k-1)}\Tr(W_gW_g^*)^k\to N_k$ in probability, where $N_k$ is the sum in
+\cref{prop:magn} for these functions. Now $N_k$ is at most exponential in $k$. Indeed
+$0\le g^2\le1_{[-2R,2R]}$ and every vertex has a corner. Given the values $z_v$, $v\in V_0$, the
+$z_w$, $w\in V_1$, are independent, and $z_w$ with $d$ neighbours has mean
+$\sqrt2\sum_{v\sim w}z_v/(1+d)$, at most $2\sqrt2R$ in modulus, and variance $1/(1+d)$. Hence
+$\E[e^{\sqrt{2\kappa}z_w-\kappa}\mid z_v,\ v\in V_0]\le e^{4R\sqrt\kappa}$. The same holds for
+$x$ with the colours exchanged, so $N_k\le(4\max(1,c))^ke^{4R\sqrt\kappa\,(k+1)}$. A law with
+moments $N_k$ therefore has bounded support and is determined by them, and the empirical measure
+of $2^mW_gW_g^*$ converges to that law $\nu_R$ in probability.
+
+Hence, with probability tending to one, the distribution function of the eigenvalues of
+$2^m\sigma$ stays within $\varepsilon_R$, up to $o(1)$ in the L\'evy distance, of that of
+$\nu_R$. So the $\nu_R$ form a Cauchy family in the L\'evy distance as $R\to\infty$. This distance is
+complete on probability measures, so $\nu_R$ tends to a probability measure $\mu_{c,s}$, and the
+empirical measures converge to it in probability. Finally their moments of every order converge
+to $M_k(c,s)$ by \cref{thm:window}, so they are uniformly integrable and $\mu_{c,s}$ has these
+moments.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:tail}]
+\emph{Upper bound.} The two colour classes of $T$ have $r$ and $k+1-r$ vertices and every pair
+has weight at most one, so $W_0+W_1\le\binom r2+\binom{k+1-r}2\le\binom k2$. Hence
+$M_k\le(4\max(1,c))^ke^{\kappa k(k-1)/2}$. Markov's inequality $\mu_{c,s}((x,\infty))\le M_kx^{-k}$
+with $k$ the integer part of $(\log x)/\kappa$ gives the bound.
+
+\emph{Lower bound.} For large $a$ let $I=[a,a+1/a]$ and $J=[a-1/a,a+2/a]$, and take $h$ smooth,
+$0\le h\le1$, equal to $1$ on $I$ and to $0$ outside $J$. Let $g$ be as in the proof of
+\cref{thm:law}, with $R$ to be chosen, and put $B=h(M)\,W\,g(M')^2\,W^*h(M)$. Since $0\le g\le1$
+we have $B\le h(M)\,\sigma\,h(M)$, so the $j$-th eigenvalue of $B$ is at most the $j$-th eigenvalue
+of $\sigma$, and $B$ has no more eigenvalues above a level than $\sigma$ has. Both sides are now
+cut, so as in the proof of \cref{thm:law} the moments given by \cref{prop:magn}, with $f_l=h^2$
+and $h_l=g^2$, are at most exponential in $k$. Hence the empirical measure of the eigenvalues of
+$2^mB$ converges to a law $\nu_h$ with these moments $N_k$. Let $\gamma$ be the standard Gaussian law and
+$d(z)=e^{\sqrt\kappa z-\kappa/2}$, so that $\E[e^{\sqrt{2\kappa}z_w-\kappa}\mid z_v=z]=d(z)$ for
+neighbours $v,w$. Since $B$ has rank at most the number of $X$ basis states with $M\in J$, we have
+$\nu_h((0,\infty))\le\gamma(J)$. The tree with one edge gives
+\[
+N_1=\E\bigl[h(z)^2d(z)\bigr]\,\E\bigl[g(z+\sqrt\kappa)^2\bigr]\ge\tfrac12\gamma(I)\,d(a)
+\]
+when $R$ is large enough, which fixes $R$. There are two trees with two edges. Since $g\le1$
+we may drop $g$ in the upper bounds. The one whose root has two children contributes
+$\E[h(z)^4d(z)^2]\le\gamma(J)\,d(a+2/a)^2$. The other, a path from a row vertex through a column
+vertex to a row vertex, contributes $c\,e^{\kappa}\,\mathbb P(z_1+\sqrt\kappa,z_2+\sqrt\kappa\in
+\operatorname{supp}h)$ at most, where $z_1,z_2$ have correlation $1/2$. This probability is at most
+$e^{-2a^2/3+O(a)}$, which is small compared with the first term, of size $e^{-a^2/2+O(a)}$. So
+$N_2\le(1+o(1))\,\gamma(J)\,d(a+2/a)^2$. Now put $\vartheta=N_1/(2\gamma(J))$. The eigenvalues in
+$(0,\vartheta]$ carry at most $N_1/2$ of the first moment, so by the Cauchy--Schwarz inequality
+$(N_1/2)^2\le N_2\,\nu_h((\vartheta,\infty))$. The ratio $\gamma(I)/\gamma(J)$ is bounded below,
+and $\gamma(I)\ge e^{-a^2/2-O(\log a)}$. Hence $\vartheta\ge C_1d(a)$ and
+$\nu_h((\vartheta,\infty))\ge e^{-a^2/2-O(\log a)}$ with a constant $C_1>0$. Therefore
+$\mu_{c,s}((C_1d(a)/2,\infty))\ge e^{-a^2/2-O(\log a)}$. With $x=C_1d(a)/2$ we have
+$a=(\log x)/\sqrt\kappa+O(1)$, and the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:atom}]
+The rank of $\sigma$ is at most $2^L$, so the empirical measure of the eigenvalues of $2^m\sigma$
+has mass at least $1-1/c$ at zero, and by \cref{thm:law} so has $\mu_{c,s}$. For the upper bound
+let $g=g_R$ and take the limit law $\nu_R$ of $2^mW_gW_g^*$ from the proof of \cref{thm:law}. By
+\cref{prop:magn} with $f_l=h_l=g^2$, and as in the proof of \cref{thm:operator}, the moments of
+$\nu_R$ are those of the profile
+\[
+S_R(y,y')=g(z)^2\,S(y,y')\,g(x')^2,\qquad y=(x,z),\ y'=(x',z'),
+\]
+with rows drawn from $\nu_0$, columns from $\nu_1$ and aspect ratio $c$. Since
+$\mathsf m(x,x')\le\sqrt2e^{x'^2/2}$, the function $S_R$ is bounded. So $\nu_R$ is the law of
+$XX^*$ for a bounded operator-valued circular element $X$ \cite{Shlyakhtenko}. For $t=-1/\eta<0$
+the conditional expectations of $(1-tXX^*)^{-1}$ and of $(1-tX^*X)^{-1}$ are functions
+$u(y),v(y')$ with values in $(0,1]$. They satisfy
+\[
+u=\frac1{1+\eta^{-1}\int S_R\,v\,d\nu_1},\qquad
+v=\frac1{1+c\,\eta^{-1}\int S_R\,u\,d\nu_0},
+\]
+because these hold for the power series at small $|t|$ and both sides are analytic. Also
+$\int u\,d\nu_0=\int\eta(\eta+\lambda)^{-1}\nu_R(d\lambda)$, which tends to
+$a_R=\nu_R(\{0\})$ as $\eta\to0$. Put $\Sigma=\eta^{-1}\iint S_R\,u\,v\,d\nu_0\,d\nu_1$. The two
+equations give
+\[
+\int u\,d\nu_0+\Sigma=1,\qquad\int v\,d\nu_1+c\,\Sigma=1 .
+\]
+Hence $\Sigma\le1$, and $\int v\,d\nu_1$ tends to $b_R=1-c(1-a_R)$. Let $K=\{|x|,|z|\le T\}$ and
+$R\ge T$. There $g=1$, and $S$ is bounded below on $K\times K$ by some $\delta_T>0$. Therefore
+\[
+\int_Ku\,d\nu_0\int_Kv\,d\nu_1\le\frac{\eta}{\delta_T}\,\Sigma\longrightarrow0 .
+\]
+Let $\epsilon_T=\max(\nu_0(K^c),\nu_1(K^c))$. It follows that $a_R\le\epsilon_T$ or
+$b_R\le\epsilon_T$. When $T$ is large, the first holds if $c<1$, because then $b_R\ge1-c$; the
+second holds if $c>1$, because then $a_R\ge1-1/c$; and for $c=1$ the two are the same. In every
+case $a_R\le\max(0,1-1/c)+\epsilon_T\max(1,1/c)$. Finally the distribution functions of
+$\mu_{c,s}$ and $\nu_R$ differ by at most $\varepsilon_R$, the bound in the proof of
+\cref{thm:law}. That bound holds at the common continuity points $x$ of the two, and
+letting $x$ decrease to zero gives $\mu_{c,s}(\{0\})\le a_R+\varepsilon_R$. Let $R\to\infty$ and then
+$T\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:page}]
+The second moments $2^m\Tr\sigma^2$, which are the integrals of $x^2$ against the empirical
+measures, are bounded in probability. Since $|x-1|$ and $|x\log x|$ grow more slowly than $x^2$,
+they are uniformly integrable, and \cref{thm:mp} applies. The entropy is
+$m\log2-\int x\log x$ with respect to the empirical measure. The value $c/2$ is Page's
+\cite{Page}. For $c=1$ the density of $\mu_1$ is $\sqrt{(4-x)/x}/(2\pi)$ on $(0,4)$, and
+$\int|x-1|\,d\mu_1=2\int_0^1(1-x)\,d\mu_1$. The substitution $x=4\sin^2\phi$ gives
+$\frac8\pi\int_0^{\pi/6}\cos^2\phi\,(1-4\sin^2\phi)\,d\phi=3\sqrt3/(2\pi)$.
+\end{proof}
+
+\section{What to measure}
+The moments are what experiments can estimate, from copies of the state or from random
+single-qubit measurements \cite{BrydgesEtAl}. The second moment has an exact formula at every
+size,
+\[
+2^m\,\E\Tr\sigma^2=\sum_{h=0}^m\binom mh\Bigl(\frac{1+e^{-2\lambda^2h}}2\Bigr)^{L},
+\]
+which follows from \cref{lem:sum} with $k=2$. The limits of \cref{thm:window} are reached
+slowly. For $m=L$ and $s=0$ the second moment is $3.80$ at $m=10^2$, $3.37$ at $m=10^3$ and $3.31$
+at $m=10^4$, against its limit $(1+c)e^{\kappa}\approx3.30$. For the third moment the approach is slower still: at $m=L$ and
+$s=0$ the exact average of $2^{2m}\Tr\sigma^3$ is about $52.6$ at $m=20$, $26.9$ at $m=80$ and
+$21.8$ at $m=160$, against $M_3\approx17.1$. At the sizes of present devices one should therefore
+compare with exact finite sums and not with the limit. The cross gates alone give $\sigma$, so the circuit has $mL$ two-qubit gates.
+
+The simplest signal of the window needs one copy and one measurement basis, but it is a signal of
+$\sigma$. Run the circuit with the cross gates alone, or apply after the full quench the inverses of
+the gates among the kept qubits. Then measure all the
+kept qubits in the $X$ basis and record $M$, the sum of the outcomes divided by $\sqrt m$. By
+\cref{prop:magn} with $k=1$ the average of $f(M)$ tends to $\E f(z+\sqrt\kappa)$ with a standard
+Gaussian $z$. So $M$ tends to a Gaussian of variance one and mean $\sqrt\kappa=\sqrt{e^{-s}/2}$,
+which is zero for a random state. With two copies, the same proposition with $k=2$ predicts the
+purity resolved by magnetization. Without undoing those gates the signal is lost, because they do
+not commute with $X_i$: after the full quench $\E\langle X_i\rangle=e^{-\lambda^2(n-1)/2}$ for each
+kept qubit, and the mean of $M$ tends to zero.
+
+\section{Finite sizes}\label{sec:finite}
+This section shows what the theorems look like at sizes that can be computed. Nothing here is
+used in a proof. Unless a caption says otherwise the two sides have $m=L$ qubits, so
+$n=2m$ and $c=1$.
+
+\subsection*{Two sectors}
+\begin{lemma}\label{lem:parity}
+In both models $\sigma$ is real symmetric and commutes with the flip $x\mapsto-x$ of all the
+kept qubits. Let $H_m$ be the set of $x\in\{-1,1\}^m$ with $x_m=1$, and write
+$A_{xz}=e^{-i\varphi_{xz}}$. On the even and on the odd functions of $x$ the nonzero
+eigenvalues of $2^m\sigma$ are those of $2^{2-L}CC^{\top}$ and $2^{2-L}SS^{\top}$, where
+$C=(\cos\varphi_{xz})$ and $S=(\sin\varphi_{xz})$ with $x\in H_m$, $z\in H_L$.
+\end{lemma}
+\begin{proof}
+The phase $\varphi_{xz}$ is odd in $x$ and odd in $z$. So
+$\sum_zA_{xz}\overline{A_{x'z}}=\sum_z\cos(\varphi_{xz}-\varphi_{x'z})$ is real and unchanged by
+$(x,x')\mapsto(-x,-x')$. For $x\in H_m$ the unit vectors $(e_x\pm e_{-x})/\sqrt2$ form an
+orthonormal basis, and $A^*$ sends them to the vectors with entries $\sqrt2\cos\varphi_{xz}$,
+respectively $\sqrt2\,i\sin\varphi_{xz}$. A cosine vector is even in $z$ and a sine vector is odd,
+so the two families are orthogonal. Two cosine vectors have inner product
+$2\sum_z\cos\varphi_{xz}\cos\varphi_{x'z}=4(CC^{\top})_{xx'}$, and the same holds for the sines.
+Since $2^m\sigma=2^{-L}AA^*$, this is the claim.
+\end{proof}
+So one draw needs the singular values of two real $2^{m-1}\times2^{L-1}$ matrices instead of one
+complex $2^m\times2^L$ matrix, and the figures below are computed this way. The program
+\texttt{check\_sectors.py} compares the two computations at small sizes; they agree to $10^{-14}$.
+
+\subsection*{Late times}
+\Cref{fig:h01_spectrum_late,fig:h02_spectrum_c_half,fig:h03_spectrum_c_two,fig:h04_spectrum_c_quarter}
+show the spectrum for four values of $c$ in the uniform phase model. The bulk is close to
+$\mu_c$ already at about twenty qubits; the deviation is largest at $c=1/4$.
+\Cref{fig:h08_ks_size,fig:h10_distance_size,fig:h11_page_curve} give the Kolmogorov distance, the
+trace norm and the entropy. The draw-to-draw fluctuations are small
+(\cref{fig:h20_fluct_distance,fig:h21_fluct_entropy}).
+
+\plot{h01_spectrum_late}{Eigenvalues of $2^m\sigma$ in the uniform phase model, $m=L=11$,
+eight draws, and the density of $\mu_1$.}
+\plot{h02_spectrum_c_half}{The same with $m=10$, $L=11$, so $c=1/2$.}
+\plot{h03_spectrum_c_two}{The same with $m=11$, $L=10$, so $c=2$. The atom of mass $1/2$ at zero
+is not drawn.}
+\plot{h04_spectrum_c_quarter}{The same with $m=9$, $L=11$, so $c=1/4$. The left edge and the tail
+still differ visibly from the limit.}
+\plot{h08_ks_size}{Kolmogorov distance to $\mu_1$ at late time against the size, mean of eight
+draws, and the same for a matrix with independent complex Gaussian entries.}
+\plot{h10_distance_size}{$\|\sigma-2^{-m}I\|_1$ at late time against the number $m$ of kept qubits,
+$n=20$, one draw at each $m$, and the value given by $\mu_c$.}
+\plot{h11_page_curve}{Entropy against $m$ at late time, $n=20$, one draw at each $m$, and Page's
+formula.}
+\plot{h20_fluct_distance}{Standard deviation over thirty draws of $\|\sigma-2^{-m}I\|_1$ at late
+time. It falls more slowly than the dotted line $2^{-m}$, drawn through the first point.}
+\plot{h21_fluct_entropy}{The same for the entropy.}
+\FloatBarrier
+
+\subsection*{Approach in time}
+The spectrum at several times is in \cref{fig:h05_spectrum_times,fig:h06_cdf_times}, and
+\cref{fig:h07_ks_time,fig:h09_distance_time,fig:h12_entropy_time,fig:h13_renyi2} follow the
+distance to $\mu_1$, the trace norm, the entropy and the second R\'enyi entropy against
+$\lambda^2L/\log n$. These are curves from single draws and are not smooth.
+
+\plot[0.95]{h05_spectrum_times}{The spectrum at $\lambda^2L/\log n=0.25,0.5,1,1.5,3$ and at late
+time, $m=L=10$, eight draws. The last bin holds all eigenvalues above $6$.}
+\plot{h06_cdf_times}{Distribution functions at the same times, one draw each.}
+\plot{h07_ks_time}{Kolmogorov distance to $\mu_1$ against time, one draw at each point.}
+\plot{h09_distance_time}{$\|\sigma-2^{-m}I\|_1$ against time, one draw at each point, and the limit
+$3\sqrt3/(2\pi)$.}
+\plot{h12_entropy_time}{Entropy divided by $m\log2$ against time, one draw at each point.}
+\plot{h13_renyi2}{Second R\'enyi entropy at $m=L=10$: three draws, and minus the logarithm of the
+exact average of $\Tr\sigma^2$.}
+\FloatBarrier
+
+\subsection*{The window}
+The window is where finite sizes are far from the limit. The second moment converges to
+$M_2$ only for very large $m$ (\cref{fig:h14_second_moment_convergence}). In
+\cref{fig:h15_moments_window} the draws follow the exact average at their own size for $k=2,3$
+and scatter about it for $k=4$, by up to about $40$ per cent. For $k=3,4$ both lie well above the
+limit. The exact third moment at $s=0$ is $31.3$ at $m=10$,
+rises to $52.6$ at $m=20$ and only then decreases towards $M_3\approx17.1$.
+\Cref{fig:h16_guess_ratio} measures how far the guess of \cref{rem:profile} is from $M_k$,
+\cref{fig:h17_spectrum_window} shows spectra in the window, and
+\cref{fig:h24_purity_cost,fig:h25_all_trees_k4} give the size of the purity and the trees behind
+$M_4$.
+
+\plot{h14_second_moment_convergence}{$2^m\,\E\Tr\sigma^2$ from the exact formula against $m=L$, and
+the limit $M_2=2\exp(e^{-s}/2)$ dotted.}
+\plot{h15_moments_window}{Moments $2^{m(k-1)}\Tr\sigma^k$ for $k=2,3,4$ against $s$: the limit
+$M_k(1,s)$ (solid), the exact average at $m=L=10$ (dashed) and the mean of eight draws at that
+size (dots).}
+\plot{h16_guess_ratio}{Ratio of the moments of the guess of \cref{rem:profile} to $M_k(1,s)$.}
+\plot[0.95]{h17_spectrum_window}{The spectrum at $\lambda^2L=\log n+s$, $m=L=10$, eight draws
+(grey), the limit law $\mu_{1,s}$ of \cref{thm:law} (solid) and, for comparison, the late-time law
+$\mu_1$ (dashed). The solid curve is computed from the two equations for $G_0$, $G_1$ on a grid,
+at distance $0.03$ from the real axis.}
+\plot{h24_purity_cost}{One over the average purity against $m=L$, from the exact formula. A swap
+test with $N$ shots estimates the purity with an error of order $N^{-1/2}$, so a fixed relative
+accuracy needs $N$ of the order of the square of this number.}
+\plot[0.95]{h25_all_trees_k4}{The fourteen rooted plane trees with four edges, with $r(T)$ and
+$W_0(T)+W_1(T)$. Black vertices are at even depth.}
+\FloatBarrier
+
+\subsection*{Edges, spacings and other couplings}
+The largest eigenvalue is still growing at the sizes of \cref{fig:h18_edges}; the theorems are
+about the bulk and say nothing about it. Level spacings have to be taken inside one of the two
+sectors of \cref{lem:parity} (\cref{fig:h19_spacing_ratio}). In our samples the mean ratio of
+neighbouring spacings inside a sector is that of real symmetric random matrices, about $0.53$
+\cite{Atas}. With the two sectors merged it drops to about $0.42$, the value for
+two independent such matrices \cite{GiraudMVA}, and one could mistake this for a lack of level
+repulsion. Couplings matter: if all $G_{ij}$ are equal, $\varphi_{xz}$ depends only on
+$\sum_ix_i$ and $\sum_jz_j$, so $\sigma$ has rank at most $m+1$
+(\cref{fig:h22_equal_couplings}). \Cref{fig:h23_sparse} gives each kept qubit only a few
+partners.
+
+\plot{h18_edges}{Largest eigenvalue of $2^m\sigma$ at late time, mean of eight draws, and the right
+edge $4$ of $\mu_1$.}
+\plot{h19_spacing_ratio}{Ratios of neighbouring spacings of the singular values at late time,
+$m=L=11$, eight draws: inside a sector, and with the sectors merged.}
+\plot{h22_equal_couplings}{Ordered eigenvalues of $2^m\sigma$ at $\lambda^2L=3\log n$, $m=L=10$,
+for random couplings and for equal ones.}
+\plot{h23_sparse}{Distribution functions at late time, $m=L=10$, when each kept qubit is coupled to
+$1$, $2$, $3$ or all $10$ of the others.}
+\FloatBarrier
+
+\section*{Open problems}
+\begin{enumerate}
+\item What is $\mu_{c,s}$ like? Its tail is given by \cref{thm:tail} and its atom at zero by
+\cref{thm:atom}. Does it have a density, and how does the density behave near zero? As $c\to0$ it becomes a log-normal law, and as $s\to\infty$ it
+becomes $\mu_c$. The results of \cite{AEK} on the density assume a variance profile bounded above
+and below. The profile of \cref{thm:operator} is neither, and we have no estimate that replaces these
+bounds.
+\item Do the moments $M_k(c,s)$ alone determine $\mu_{c,s}$? For the log-normal moments they do
+not \cite{Heyde}. Carleman's condition, the usual sufficient test, fails here: by \cref{thm:tail} the
+moment of order $k$ grows like $e^{\kappa k^2/2}$ up to factors $e^{O(k)}$. So an answer needs more
+than the size of the moments.
+\item Does \cref{thm:mp} hold for one fixed late time and every $n$, with a rate? The argument
+uses compactness in \cref{lem:far} and gives no rate.
+\item What replaces the two theorems when $\lambda^2L=A\log n$ with $A<1$? Then the number of
+defects grows with $n$ and they interact.
+\item Do the largest and smallest eigenvalues stick to the edges of the Marchenko--Pastur law?
+The moment method with $k$ fixed does not see them; one would need $k$ growing with $n$.
+\item For which other sparse or structured families of couplings, for instance on the edges of a
+random graph of logarithmic degree, is the spectrum still Marchenko--Pastur? Our proof uses that
+every kept qubit is coupled to every traced qubit. Then the exponent in \cref{lem:sum} depends only
+on how often each row of signs occurs, and \cref{lem:far} counts by these frequencies. On a sparse
+graph the exponent runs over the edges only, and this count is lost.
+\end{enumerate}
+
+\section*{Code and data availability}
+The program \texttt{check\_atom.py} solves the two equations of the proof of \cref{thm:atom} and
+finds the masses at zero predicted there. \texttt{check\_half.py} checks \cref{lem:trees,lem:flow} by enumeration up to $k=7$
+and the late-time moments at small sizes; \texttt{check\_m.py} checks \cref{ex:moments} and the
+convergence of the second moment; \texttt{check\_vp.py} compares \cref{thm:operator}, computed
+from the two equations above, with the tree sums up to $k=5$; \texttt{check\_sectors.py} checks
+\cref{lem:parity} and computes the exact finite-size moments; \texttt{window\_law.py} solves the two equations of \cref{thm:operator} on a grid, gives the law
+$\mu_{c,s}$ and checks its moments against the tree sums; \texttt{figures\_half.py} draws the
+figures of \cref{sec:finite}. No proof depends on them.
+The source files, these programs and the compiled paper are at
+\url{https://github.com/yspennstate/page-spectrum-commuting-two-body-couplings}. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is named in the funding statement above.
+
+\clearpage
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent
+running Claude Sonnet 5.6 (Anthropic) found and proved the statements and wrote the programs
+and the text of this paper under the author's direction. A later session on Claude Sonnet 5.5 (Anthropic) changed the title, the table of notation, the declaration and the bibliography to the release format without changing any statement or proof. The spectrum of random states and the
+entropy formula are due to Marchenko and Pastur \cite{MP} and Page \cite{Page}; that random
+two-body diagonal gates reproduce the average entanglement of random phase states is due to
+Nakata, Turner and Murao \cite{NTM}; the count of plane trees behind the moments is classical,
+see \cite{NS}. Other AI agents, which wrote none of the paper, read the proofs of the theorems in working forms. Math Brain~\cite{MathBrainRepo} stored the agents' notes of this work, and the Brain
+framework~\cite{BrainFramework} coordinated the agents. The author set the research direction and decides on its dissemination. A later session on Claude Sonnet 5.6 (Anthropic) corrected the statement on measuring the magnetization and added to the open problems where the argument stops, after a read by a separate agent. A further session on Claude Sonnet 5.6 (Anthropic) reviewed the proofs in their present form, checked the printed second and third moments numerically, ran the check programs again, redrew the figures and added one reference. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{BaiS} Z. Bai and J. W. Silverstein, \emph{Spectral analysis of large dimensional random
+matrices}, 2nd ed., Springer, 2010.
+\bibitem{BrydgesEtAl} T. Brydges, A. Elben, P. Jurcevic, B. Vermersch, C. Maier,
+B. P. Lanyon, P. Zoller, R. Blatt and C. F. Roos, Probing R\'enyi entanglement entropy via
+randomized measurements, Science \textbf{364} (2019), 260--263. doi:10.1126/science.aau4963,
+arXiv:1806.05747.
+\bibitem{Heyde} C. C. Heyde, On a property of the lognormal distribution, J. Roy. Statist. Soc.
+Ser. B \textbf{25} (1963), 392--393. doi:10.1111/j.2517-6161.1963.tb00521.x.
+\bibitem{LPZ} A. Lakshminarayan, Z. Pucha{\l}a and K. {\.Z}yczkowski, Diagonal unitary entangling gates
+and contradiagonal quantum states, Phys. Rev. A \textbf{90} (2014), 032303. doi:10.1103/PhysRevA.90.032303, arXiv:1407.1169.
+\bibitem{LSHOH} N. Lashkari, D. Stanford, M. Hastings, T. Osborne and P. Hayden, Towards the
+fast scrambling conjecture, J. High Energy Phys. \textbf{2013}, no. 4, 022.
+doi:10.1007/JHEP04(2013)022, arXiv:1111.6580.
+\bibitem{MP} V. A. Marchenko and L. A. Pastur, Distribution of eigenvalues for some sets of
+random matrices, Math. USSR-Sb. \textbf{1} (1967), 457--483.
+doi:10.1070/SM1967v001n04ABEH001994.
+\bibitem{NTM} Y. Nakata, P. S. Turner and M. Murao, Phase-random states: ensembles of states
+with fixed amplitudes and uniformly distributed phases in a fixed basis, Phys. Rev. A
+\textbf{86} (2012), 012301. doi:10.1103/PhysRevA.86.012301, arXiv:1111.2747.
+\bibitem{NS} A. Nica and R. Speicher, \emph{Lectures on the combinatorics of free
+probability}, London Math. Soc. Lecture Note Series \textbf{335}, Cambridge University Press,
+2006. doi:10.1017/CBO9780511735127.
+\bibitem{Page} D. N. Page, Average entropy of a subsystem, Phys. Rev. Lett. \textbf{71} (1993),
+1291--1294. doi:10.1103/PhysRevLett.71.1291.
+\bibitem{Shlyakhtenko} D. Shlyakhtenko, Gaussian random band matrices and operator-valued free
+probability theory, Banach Center Publ. \textbf{43} (1998), 359--368.
+doi:10.4064/-43-1-359-368.
+\bibitem{Atas} Y. Y. Atas, E. Bogomolny, O. Giraud and G. Roux, Distribution of the ratio of
+consecutive level spacings in random matrix ensembles, \emph{Phys. Rev. Lett.} \textbf{110}
+(2013), 084101.
+\bibitem{GiraudMVA} O. Giraud, N. Mac\'e, \'E. Vernier and F. Alet, Probing symmetries of quantum
+many-body systems through gap ratio statistics, \emph{Phys. Rev. X} \textbf{12} (2022), 011006.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{AEK} J. Alt, L. Erd\H{o}s and T. Kr\"uger, \emph{Local law for random Gram matrices},
+Electron. J. Probab. \textbf{22} (2017), no. 25, 1--41.
+\bibitem{DurEtAl} W. D\"ur, L. Hartmann, M. Hein, M. Lewenstein and H.-J. Briegel, Entanglement in
+spin chains and lattices with long-range Ising-type interactions, Phys. Rev. Lett. \textbf{94}
+(2005), 097203. doi:10.1103/PhysRevLett.94.097203
+\bibitem{HartmannEtAl} L. Hartmann, J. Calsamiglia, W. D\"ur and H. J. Briegel, Weighted graph states
+and applications to spin chains, lattices and gases, J. Phys. B \textbf{40} (2007), S1--S44.
+doi:10.1088/0953-4075/40/9/S01
+\end{thebibliography}
+
+\clearpage
+\section{Table of notation}\label{app:notation}
+Indices ($i$, $j$, $l$, $x$, $z$, $u$, $w$, $a$, $b$), the trace $\operatorname{Tr}$ and symbols local to one proof (the Fourier variable $\xi$, the angle $\phi$, $h$, $y$) are not listed.
+{\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{9pt}
+\begin{longtable}{@{}p{.19\textwidth}p{.42\textwidth}p{.15\textwidth}p{.09\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in & Page\\
+\midrule
+\endhead
+$n$, $m$, $L$, $G_{ij}$ & all qubits, the kept side, the traced-out side, with $n=m+L$, and the independent standard Gaussians of the model & \S\ref{sec:setting} & \pageref{nt:sizes}\\
+$g$, $t$, $\theta$, $\lambda$ & coupling strength, time, $gt/\sqrt n$, $2\theta$ & \S\ref{sec:setting} & \pageref{nt:theta}\\
+$A$, $A_{xz}$ & the matrix of phases and its entries & \S\ref{sec:setting} & \pageref{nt:A}\\
+$\sigma$ & state of the $m$ kept qubits, $2^{-n}AA^*$, up to a unitary & \S\ref{sec:setting} & \pageref{nt:sigma}\\
+$c$, $\kappa_0$ & $c=2^{-\kappa_0}$ with $L-m=\kappa_0$ fixed & \S\ref{sec:setting} & \pageref{nt:c}\\
+$\mu_c$ & Marchenko--Pastur law of parameter $c$ & \S\ref{sec:setting} & \pageref{nt:mp}\\
+$k$, $N(k,r)$ & order of a moment, Narayana numbers & \S\ref{sec:setting} & \pageref{nt:moments}\\
+$T$, $V_0$, $V_1$, $r(T)$, $d$ & rooted plane tree with $k$ edges, its vertices at depth parity $a$, number of vertices at even depth, distance in the tree & \S\ref{sec:results} & \pageref{nt:tree}\\
+$W_a$ & sum over pairs of vertices of $V_a(T)$ of $2^{1-d/2}$ & \S\ref{sec:results} & \pageref{nt:Wa}\\
+$s$ & $\lambda^2L=\log n+s$, the shifted time & \S\ref{sec:results} & \pageref{nt:window}\\
+$M_k$, $\kappa$ & limit moments; $\kappa=e^{-s}/2$ & \S\ref{sec:results} & \pageref{nt:Mk}\\
+$\mu_{c,s}$ & limit law of $2^m\sigma$ in the window & \S\ref{sec:results} & \pageref{nt:law}\\
+$\rho$, $\mathsf m$ & $1/\sqrt2$, Mehler's kernel & \S\ref{sec:results} & \pageref{nt:rho}\\
+$S$, $\nu_0$, $\nu_1$ & variance profile, laws of rows and columns & \S\ref{sec:results} & \pageref{nt:S}\\
+$W$, $M$, $M'$ & $2^{-n/2}A$, normalised $X$ magnetizations of the two sides & \S\ref{sec:results} & \pageref{nt:W}\\
+$v_l$, $w_l$ & vertices visited at step $l$ of the walk on a tree & \S\ref{sec:results} & \pageref{nt:walk}\\
+$\beta$ & bilinear form $\sum_l(u_l-u_{l+1})w_l$ on signs & \S\ref{sec:sum} & \pageref{nt:beta}\\
+$X$, $Z$ & matrices of signs of the kept and the traced-out side & \S\ref{sec:sum} & \pageref{nt:XZ}\\
+$U$ & subspace of $\mathbb R^k$ spanned by sign vectors & \S\ref{sec:facts} & \pageref{nt:U}\\
+$R$, $Q$, $\mathcal E$, $\mathcal E'$ & orthogonal sets of signs of a tree and the average squares of $\beta$ over them & \S\ref{sec:facts} & \pageref{nt:E}\\
+$c_n$ & the product of the squared angle and the traced-out size, $\lambda^2L$ & \S\ref{sec:proofs} & \pageref{nt:cn}\\
+$\mu$, $\nu$ & types of $X$ and of $Z$ & \S\ref{sec:proofs} & \pageref{nt:type}\\
+$W_g$ & the matrix $g(M)Wg(M')$ with a cut-off function $g$, used to bound the spectrum & \S\ref{sec:proofs} & \pageref{nt:Wg}\\
+$F$ & set of flipped corners of the walk on a tree & \S\ref{sec:proofs} & \pageref{nt:F}\\
+$\beta_F$, $\mathcal E_F$ & the form $\beta$ with flips and its average square over $Q$ & \S\ref{sec:proofs} & \pageref{nt:bF}\\
+\bottomrule
+\end{longtable}}
+\end{document}
